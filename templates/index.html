@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="app-layout">
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <h1>🌳 Gestor de Tareas Jerárquicas</h1>
+        <button id="resetBtn" class="btn danger small">Resetear datos</button>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="main-content">
+        <section class="task-panel">
+            <h2>Agregar nueva tarea</h2>
+            <form id="addForm" class="form">
+                <div class="form-group">
+                    <label for="newName">Nombre</label>
+                    <input type="text" id="newName" required placeholder="Ej: Planificar Sprint" />
+                </div>
+                <div class="form-group">
+                    <label for="newProgress">Progreso (%)</label>
+                    <input type="number" id="newProgress" min="0" max="100" value="0" />
+                </div>
+                <div class="form-group">
+                    <label for="newParent">Padre (opcional)</label>
+                    <select id="newParent">
+                        <option value="">-- Sin padre --</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary full">Agregar tarea</button>
+            </form>
+        </section>
+
+        <!-- CONTENEDOR DE TAREAS -->
+        <section class="tasks-container">
+            <h2>Tareas y subtareas</h2>
+            <div id="taskTree" class="task-tree"></div>
+        </section>
+    </main>
+</div>
+
+<!-- MODAL PARA EDITAR -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Editar tarea</h3>
+        <form id="editForm">
+            <input type="hidden" id="editId">
+            <div class="form-group">
+                <label for="editName">Nombre</label>
+                <input type="text" id="editName" required />
+            </div>
+            <div class="form-group">
+                <label for="editProgress">Progreso (%)</label>
+                <input type="number" id="editProgress" min="0" max="100" required />
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn primary">Guardar</button>
+                <button type="button" id="cancelEdit" class="btn danger">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/js/tree.js"></script>
+{% endblock %}
